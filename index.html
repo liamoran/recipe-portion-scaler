@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipe Portion Scaler</title>
+<style>
+body{font-family:Arial;background:#fff7ed;padding:25px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#c2410c;color:white;border:0;cursor:pointer}
+li{background:#ffedd5;padding:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Recipe Portion Scaler</h1>
+<label>Original Servings</label>
+<input id="original" type="number" min="1" value="2">
+<label>Desired Servings</label>
+<input id="desired" type="number" min="1" value="4">
+<input id="ingredient" placeholder="Ingredient name">
+<input id="quantity" type="number" min="0" step="any" placeholder="Original quantity">
+<input id="unit" placeholder="Unit (g, ml, cups, etc.)">
+<button id="add">Add Ingredient</button>
+<h3>Adjusted Ingredients</h3>
+<ul id="list"></ul>
+<p id="summary"></p>
+</main>
+<script>
+const original=document.getElementById("original");
+const desired=document.getElementById("desired");
+const ingredient=document.getElementById("ingredient");
+const quantity=document.getElementById("quantity");
+const unit=document.getElementById("unit");
+const list=document.getElementById("list");
+const summary=document.getElementById("summary");
+let ingredients=[];
+
+function render(){
+list.innerHTML="";
+const a=Number(original.value);
+const b=Number(desired.value);
+if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<1){
+summary.textContent="Enter valid serving amounts.";
+return;
+}
+const factor=b/a;
+ingredients.forEach((item,index)=>{
+const li=document.createElement("li");
+const adjusted=item.quantity*factor;
+li.textContent=item.name+": "+adjusted.toFixed(2)+
+" "+item.unit;
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+ingredients.splice(index,1);
+render();
+};
+li.append(del);
+list.append(li);
+});
+summary.textContent="Scaling factor: "+factor.toFixed(2)+
+" | Ingredients: "+ingredients.length;
+}
+document.getElementById("add").onclick=()=>{
+const name=ingredient.value.trim();
+const q=Number(quantity.value);
+const u=unit.value.trim();
+if(!name||quantity.value===""||!Number.isFinite(q)||q<0){
+alert("Enter valid ingredient details.");
+return;
+}
+ingredients.push({name,quantity:q,unit:u});
+ingredient.value="";
+quantity.value="";
+unit.value="";
+render();
+};
+original.oninput=render;
+desired.oninput=render;
+render();
+</script>
+</main>
+</body>
+</html>
