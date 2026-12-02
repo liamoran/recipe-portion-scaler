@@ -1,1 +1,12 @@
-# recipe-portion-scaler
+# Recipe Portion Scaler
+
+A simple tool for adjusting recipe portions.
+
+## Features
+- Enter original servings
+- Set required servings
+- Adjust ingredient amounts
+- Calculate new quantities
+
+## Purpose
+To help users prepare recipes for different serving sizes.
