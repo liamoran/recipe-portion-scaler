@@ -10,3 +10,5 @@ A simple tool for adjusting recipe portions.
 
 ## Purpose
 To help users prepare recipes for different serving sizes.
+## Usage
+Adjust ingredient quantities according to the number of servings required.
