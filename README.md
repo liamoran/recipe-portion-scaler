@@ -12,3 +12,5 @@ A simple tool for adjusting recipe portions.
 To help users prepare recipes for different serving sizes.
 ## Usage
 Adjust ingredient quantities according to the number of servings required.
+## Project Goals
+Simplify the organization of feedback and ratings.
