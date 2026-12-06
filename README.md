@@ -14,3 +14,6 @@ To help users prepare recipes for different serving sizes.
 Adjust ingredient quantities according to the number of servings required.
 ## Project Goals
 Simplify the organization of feedback and ratings.
+## Key Benefits
+- Flexible serving adjustments
+- Convenient recipe planning
