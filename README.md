@@ -17,3 +17,5 @@ Simplify the organization of feedback and ratings.
 ## Key Benefits
 - Flexible serving adjustments
 - Convenient recipe planning
+## Future Improvements
+- Support fractional serving quantities.
