@@ -19,3 +19,5 @@ Simplify the organization of feedback and ratings.
 - Convenient recipe planning
 ## Future Improvements
 - Support fractional serving quantities.
+## Usage Tips
+Review seasoning quantities after adjusting recipe portions.
