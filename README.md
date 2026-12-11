@@ -21,3 +21,5 @@ Simplify the organization of feedback and ratings.
 - Support fractional serving quantities.
 ## Usage Tips
 Review seasoning quantities after adjusting recipe portions.
+## Maintenance Notes
+Review fractional ingredient quantity calculations.
